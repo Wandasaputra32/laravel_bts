@@ -1,0 +1,315 @@
+
+:root{
+  --primary:#0350A2; /* biru laut */
+  --muted:#6b7280;
+  --bg:#f8fafc;
+  --card:#ffffff;
+  --accent:#0b74ff;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#0f172a;line-height:1.5}
+.container{max-width:1100px;margin:0 auto;padding:28px}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--primary),#4fa3ff);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px}
+nav a{margin-left:18px;color:var(--muted);text-decoration:none;font-weight:600}
+nav a.primary{background:var(--primary);color:white;padding:9px 14px;border-radius:8px;text-decoration:none}
+
+.hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin:28px 0;background:url('images/hero.jpg') center/cover no-repeat;border-radius:12px;padding:40px;color:white}
+.hero-overlay {
+  background: rgba(2,47,90,0.65);
+  padding: 28px;
+  border-radius: 10px;
+}
+/* kotak informasi di kanan dalam hero */
+.contact-box {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 24px;
+  border-radius: 12px;
+  color: #1e293b;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  width: 350px; /* sesuaikan jika mau lebih lebar/sempit */
+}
+
+/* responsif: ubah ke vertikal pada layar kecil */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding: 24px; }
+  .contact-box { width: 100%; margin-top: 18px; }
+  .hero-overlay { padding: 18px; }
+}
+.hero h1{font-size:34px;margin:0 0 10px}
+.hero p{color:rgba(255,255,255,0.9);margin:0 0 18px}
+
+.btn{padding:12px 18px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+.btn.primary{background:var(--primary);color:white}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.6);color:white}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:22px 0}
+.card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(8,15,52,0.06)}
+.card h3{margin:0 0 8px}
+
+.section{margin:28px 0;padding:18px;background:linear-gradient(180deg,transparent,transparent);border-radius:12px}
+
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gallery img{width:100%;border-radius:10px;object-fit:cover;height:220px}
+
+.clients{display:flex;gap:12px;flex-wrap:wrap}
+.client-logo{background:var(--card);padding:12px;border-radius:8px;min-width:140px;text-align:center;box-shadow:0 6px 18px rgba(8,15,52,0.04)}
+
+.contact-card{display:flex;gap:18px;background:linear-gradient(180deg,rgba(3,78,162,0.06),transparent);padding:18px;border-radius:12px}
+
+footer{padding:28px 0;color:var(--muted);text-align:center}
+
+/* Bagian Informasi Kontak (Top Bar) */
+.top-bar {
+  
+  background: linear-gradient(to right, #0350A2, #4fa3ff, #a1a1a1); /* gradasi biru laut ke abu elegan */
+  color: white;
+  font-size: 14px;
+  padding: 8px 0;
+  letter-spacing: 0.3px;
+}
+
+.top-bar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.top-bar i {
+  margin-right: 6px;
+  color: white;
+}
+.top-bar .left-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.top-bar .right-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+
+/* Biar responsif di layar kecil */
+@media (max-width:600px) {
+  .top-bar .container {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+  }
+}
+/* Styling khusus untuk box Informasi Kontak di Hero */
+.hero > div:last-child {
+  background: rgba(255, 255, 255, 0.95); /* Putih semi-transparan, lebih jelas */
+  padding: 24px;
+  border-radius: 12px;
+  color: #1e293b; /* Teks abu tua, kontras */
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.hero > div:last-child h3 {
+  color: #0350A2; /* Judul biru profesional */
+  margin-top: 0;
+}
+
+.hero > div:last-child strong {
+  color: #0f172a; /* Label sedikit lebih tegas */
+}
+.hero > div:last-child p {
+  color: #1e293b; /* abu gelap agar teks isi terlihat jelas */
+}
+
+.hero > div:last-child p strong {
+  color: #0f172a; /* judul bagian tetap hitam gelap */
+}
+/* Perbaikan tampilan teks pada Informasi Kontak di hero section */
+.overlay .contact-card,
+.contact-card {
+  background: rgba(255, 255, 255, 0.85); /* putih agak transparan */
+  color: #0f172a; /* teks jadi gelap dan terbaca */
+}
+
+.contact-card h3,
+.contact-card strong {
+  color: #0350A2; /* biru utama untuk judul atau label */
+}
+
+.contact-card p,
+.contact-card span {
+  color: #1e293b; /* teks isi lebih gelap agar jelas */
+}
+/* Responsive */
+@media (max-width:900px){.hero{grid-template-columns:1fr;padding:24px}.grid{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.grid,.gallery{grid-template-columns:1fr}nav a{display:none}nav a.primary{display:inline-block}header{gap:12px}}
+/* Tombol Hubungi Kami di Footer */
+/* Responsif untuk Hero Section */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  padding: 40px;
+}
+
+.hero .overlay {
+  flex: 1;
+  color: white;
+}
+
+.hero .overlay h1 {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.hero .overlay p {
+  font-size: 18px;
+  margin: 10px 0;
+}
+
+.hero .contact-card {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 20px;
+  border-radius: 12px;
+  color: var(--muted);
+}
+
+/* === Tampilan Mobile === */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .hero .overlay,
+  .hero .contact-card {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .hero .overlay h1 {
+    font-size: 24px;
+  }
+
+  .hero .overlay p {
+    font-size: 16px;
+  }
+}
+.footer-contact {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+.contact-btn {
+  background: var(--primary);
+  color: white;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(3,80,162,0.3);
+  transition: all 0.3s ease;
+}
+.contact-btn:hover {
+  background: #004a94;
+  transform: translateY(-2px);
+}
+
+/* Overlay Popup */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+/* Konten Popup */
+.contact-card-popup {
+  background: white;
+  color: #0f172a;
+  padding: 28px;
+  border-radius: 12px;
+  max-width: 400px;
+  width: 90%;
+  text-align: left;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  animation: popupIn 0.3s ease;
+}
+
+/* Tombol Tutup */
+.close-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+/* Animasi popup muncul */
+@keyframes popupIn {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+/* === Style untuk Top Bar === */
+.top-bar {
+  background-color: var(--primary);
+  padding: 12px 24px;
+  color: white;
+}
+
+.top-bar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.top-bar i {
+  font-size: 22px;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.top-bar i:hover {
+  color: #ffcc00;
+}
+
+/* Posisi kiri dan kanan di top bar */
+.top-bar .left-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.top-bar .right-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.top-bar {
+  font-size: 14px;
+  letter-spacing: 0.3px;
+}
+
+.top-bar i {
+  margin-right: 6px;
+}
+
