@@ -1,117 +1,179 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CV Berlian Tunas Sejahtera — Jasa Transportasi Angkutan Darat</title>
+
+  <!-- Fonts & Icons -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <!-- Styles -->
   <link rel="stylesheet" href="style.css">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/logo-bts.png">
 </head>
 <body>
-  <!-- Bagian Informasi Kontak -->
-<div class="top-bar">
-  <div class="container">
-    <div class="left-info">
-      <i class="fas fa-phone"></i> 085100227961 / 087884170411
-    </div>
-    <div class="right-info">
-      <i class="fas fa-envelope"></i> info@berliantunas.co.id
+  <!-- Top Bar - Contact Info -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="left-info">
+        <i class="fas fa-phone"></i> 085100227961 / 087884170411
+      </div>
+      <div class="right-info">
+        <i class="fas fa-envelope"></i> info@berliantunas.co.id
+      </div>
     </div>
   </div>
-</div>
+
   <div class="container">
-    <header>
-      <div class="brand">
-        <div class="logo">BTS</div>
-        <div>
-          <div style="font-weight:700">CV Berlian Tunas Sejahtera</div>
-          <div style="font-size:12px;color:var(--muted)">Jasa Transportasi Angkutan Darat</div>
+    <!-- Navigation -->
+    <header class="navbar">
+      <div class="nav-content">
+        <div class="nav-left">
+          <img src="images/logo-bts.png" alt="Logo BTS" class="nav-logo">
+          <div class="nav-brand">
+            <div class="brand-title">CV Berlian Tunas Sejahtera</div>
+            <div class="brand-subtitle">Jasa Transportasi Angkutan Darat</div>
+          </div>
         </div>
+
+        <nav class="nav-links">
+          <a href="#about">Tentang</a>
+          <a href="#fleet">Armada</a>
+          <a href="#services">Layanan</a>
+          <a href="#tracking">Tracking</a>
+          <a href="#contact" class="btn-primary">Hubungi</a>
+        </nav>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
       </div>
-      <nav>
-        <a href="#about">Tentang</a>
-        <a href="#services">Layanan</a>
-        <a href="#fleet">Armada</a>
-        <a href="#gallery">Galeri</a>
-        <a href="#clients">Klien</a>
-        <a href="#contact" class="primary">Hubungi</a>
-      </nav>
     </header>
 
     <main>
+      <!-- Hero Section -->
       <section class="hero">
-        <div class="hero-overlay">
+        <div class="hero-content">
           <h1>Solusi Transportasi Darat Andal & Profesional</h1>
           <p>Kami menyediakan penyewaan truk dan kontainer untuk perusahaan — pengiriman barang antar kota dengan layanan aman dan tepat waktu.</p>
-          <div style="margin-top:18px">
+          <div class="hero-btns">
             <button class="btn primary" onclick="location.href='#contact'">Pesan Sekarang</button>
             <button class="btn ghost" onclick="location.href='#fleet'">Lihat Armada</button>
           </div>
         </div>
-        <div style="background:rgba(255,255,255,0.92);padding:18px;border-radius:10px;color:var(--muted)">
-          <h3 style="margin-top:0;color:var(--primary)">Informasi Kontak</h3>
-          <p style="margin:6px 0"><strong>Telepon</strong><br>085100227961 / 087884170411</p>
-          <p style="margin:6px 0"><strong>Alamat</strong><br>Jl. Raya Industri No. 88, Bekasi – Jawa Barat</p>
-          <p style="margin:6px 0"><strong>Jam Operasional</strong><br>Senin - Sabtu, 08:00 - 20:00</p>
+
+        <div class="hero-contact">
+          <h3>Informasi Kontak</h3>
+          <p><strong>Telepon:</strong><br>085100227961 / 087884170411</p>
+          <p><strong>Alamat:</strong><br>Jl. Raya Industri No. 88, Bekasi – Jawa Barat</p>
+          <p><strong>Jam Operasional:</strong><br>Senin - Sabtu, 08:00 - 20:00</p>
         </div>
       </section>
 
+      <!-- About Section -->
       <section id="about" class="section card">
         <h2>Tentang CV Berlian Tunas Sejahtera</h2>
-        <p style="color:var(--muted)">CV Berlian Tunas Sejahtera fokus pada penyewaan truk dan kontainer untuk perusahaan yang membutuhkan pengiriman barang antar kota. Kami mengutamakan keselamatan, ketepatan waktu, dan layanan pelanggan yang responsif.</p>
+        <p>CV Berlian Tunas Sejahtera fokus pada penyewaan truk dan kontainer untuk perusahaan yang membutuhkan pengiriman barang antar kota. Kami mengutamakan keselamatan, ketepatan waktu, dan layanan pelanggan yang responsif.</p>
+
+        <div class="stats">
+          <div class="stat">
+            <h3>500+</h3>
+            <p>Pengiriman Sukses</p>
+          </div>
+          <div class="stat">
+            <h3>50+</h3>
+            <p>Klien Puas</p>
+          </div>
+          <div class="stat">
+            <h3>10+</h3>
+            <p>Tahun Pengalaman</p>
+          </div>
+          <div class="stat">
+            <h3>24/7</h3>
+            <p>Dukungan Layanan</p>
+          </div>
+        </div>
       </section>
 
+      <!-- Values Section -->
+      <section id="values" class="section">
+        <h2>Nilai-Nilai Kami</h2>
+        <div class="grid">
+          <div class="card value-card">
+            <div class="value-icon">🚛</div>
+            <h3>Keamanan Terjamin</h3>
+            <p>Setiap pengiriman dilengkapi dengan asuransi dan pengemudi berpengalaman untuk memastikan barang Anda aman sampai tujuan.</p>
+          </div>
+          <div class="card value-card">
+            <div class="value-icon">⏰</div>
+            <h3>Tepat Waktu</h3>
+            <p>Kami berkomitmen untuk mengantar barang sesuai jadwal yang telah disepakati dengan sistem tracking real-time.</p>
+          </div>
+          <div class="card value-card">
+            <div class="value-icon">🤝</div>
+            <h3>Layanan Profesional</h3>
+            <p>Tim kami siap membantu Anda 24 jam dengan layanan pelanggan yang responsif dan solusi yang fleksibel.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Section -->
       <section id="services" class="section">
         <h2>Layanan Kami</h2>
         <div class="grid">
           <div class="card">
             <h3>Sewa Truk</h3>
-            <p style="color:var(--muted)">Berbagai tipe truk untuk distribusi antar kota—pengemudi profesional, jadwal fleksibel.</p>
+            <p>Berbagai tipe truk untuk distribusi antar kota—pengemudi profesional, jadwal fleksibel.</p>
           </div>
           <div class="card">
             <h3>Sewa Kontainer</h3>
-            <p style="color:var(--muted)">Kontainer 20ft & 40ft untuk pengiriman volume besar dengan perlindungan ekstra.</p>
+            <p>Kontainer 20ft untuk pengiriman volume besar dengan perlindungan ekstra.</p>
           </div>
           <div class="card">
             <h3>Pengiriman Antar Kota</h3>
-            <p style="color:var(--muted)">Rute antar kota dengan estimasi waktu yang jelas dan update status pengiriman.</p>
+            <p>Rute antar kota dengan estimasi waktu yang jelas dan update status pengiriman.</p>
           </div>
         </div>
       </section>
 
+      <!-- Fleet Section -->
       <section id="fleet" class="section card">
         <h2>Armada Kami</h2>
         <div class="grid">
           <div class="card">
-            <img src="images/truck1.jpg" alt="Truk Engkel" style="width:100%;border-radius:8px;margin-bottom:8px">
+            <img src="images/truck1.jpg" alt="Truk Engkel" loading="lazy">
             <h3>Truk Engkel</h3>
-            <p style="color:var(--muted)">Cocok untuk pengiriman lokal dan antar kota dengan kapasitas sedang.</p>
+            <p>Cocok untuk pengiriman lokal dan antar kota dengan kapasitas sedang.</p>
           </div>
           <div class="card">
-            <img src="images/truck2.jpg" alt="Truk Fuso" style="width:100%;border-radius:8px;margin-bottom:8px">
+            <img src="images/truck2.jpg" alt="Truk Fuso" loading="lazy">
             <h3>Truk Fuso</h3>
-            <p style="color:var(--muted)">Kapasitas besar, ideal untuk muatan berat dan pengiriman jarak jauh.</p>
+            <p>Kapasitas besar, ideal untuk muatan berat dan pengiriman jarak jauh.</p>
           </div>
           <div class="card">
-            <img src="images/container.jpg" alt="Kontainer" style="width:100%;border-radius:8px;margin-bottom:8px">
-            <h3>Kontainer (20ft / 40ft)</h3>
-            <p style="color:var(--muted)">Solusi pengiriman aman dan tertutup untuk barang dalam jumlah besar.</p>
+            <img src="images/container.jpg" alt="Kontainer" loading="lazy">
+            <h3>Kontainer (20ft)</h3>
+            <p>Solusi pengiriman aman dan tertutup untuk barang dalam jumlah besar.</p>
           </div>
         </div>
       </section>
 
+      <!-- Gallery Section -->
       <section id="gallery" class="section card">
         <h2>Galeri Armada</h2>
         <div class="gallery">
-          <img src="images/truck1.jpg" alt="Truk Engkel">
-          <img src="images/truck2.jpg" alt="Truk Fuso">
-          <img src="images/container.jpg" alt="Kontainer">
+          <img src="images/truck1.jpg" alt="Truk Engkel" loading="lazy">
+          <img src="images/truck2.jpg" alt="Truk Fuso" loading="lazy">
+          <img src="images/container.jpg" alt="Kontainer" loading="lazy">
         </div>
       </section>
 
+      <!-- Clients Section -->
       <section id="clients" class="section card">
         <h2>Klien & Mitra</h2>
-        <p style="color:var(--muted)">Beberapa klien yang pernah bekerja sama dengan kami:</p>
+        <p>Beberapa klien yang pernah bekerja sama dengan kami:</p>
         <div class="clients">
           <div class="client-logo">PT Logistik Nusantara</div>
           <div class="client-logo">PT Cipta Karya Mandiri</div>
@@ -119,20 +181,110 @@
         </div>
       </section>
 
+      <!-- Testimonials Section -->
+      <section id="testimonials" class="section">
+        <h2>Testimoni Klien</h2>
+        <div class="grid">
+          <div class="card testimonial">
+            <div class="testimonial-content">
+              <p>"Layanan yang sangat profesional dan tepat waktu. Barang kami selalu sampai dengan aman."</p>
+              <div class="testimonial-author">
+                <strong>Ahmad Rahman</strong>
+                <span>Manager Logistik, PT Nusantara</span>
+              </div>
+            </div>
+          </div>
+          <div class="card testimonial">
+            <div class="testimonial-content">
+              <p>"CV Berlian Tunas Sejahtera adalah partner terpercaya kami untuk pengiriman antar kota."</p>
+              <div class="testimonial-author">
+                <strong>Siti Nurhaliza</strong>
+                <span>Direktur Operasional, PT Cipta Karya</span>
+              </div>
+            </div>
+          </div>
+          <div class="card testimonial">
+            <div class="testimonial-content">
+              <p>"Pengemudi yang ramah dan sistem tracking yang memudahkan monitoring pengiriman."</p>
+              <div class="testimonial-author">
+                <strong>Budi Santoso</strong>
+                <span>Supervisor Distribusi, PT Maju Bersama</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tracking Section -->
+      <section id="tracking" class="section">
+        <h2>Lacak Pengiriman</h2>
+        <div class="tracking-container">
+          <div class="tracking-form">
+            <h3>Masukkan Nomor Tracking</h3>
+            <div class="tracking-input-group">
+              <input type="text" id="trackingNumber" placeholder="Contoh: BTS2025001" maxlength="20">
+              <button id="trackBtn" class="btn primary">Lacak</button>
+            </div>
+            <p class="tracking-info">
+              Masukkan nomor tracking yang diberikan saat pemesanan untuk melihat status pengiriman real-time.
+              <br><small>Contoh: BTS2025001, BTS2025002, BTS2025003</small>
+            </p>
+          </div>
+          <div class="tracking-result" id="trackingResult">
+            <h3>Status Pengiriman</h3>
+            <div class="tracking-details">
+              <div class="tracking-header">
+                <span class="tracking-id">Nomor Tracking: <strong id="resultTrackingId">-</strong></span>
+                <span class="tracking-status" id="resultStatus">-</span>
+              </div>
+              <div class="tracking-timeline" id="trackingTimeline">
+                <!-- Timeline akan diisi oleh JavaScript -->
+              </div>
+              <div class="tracking-info-details">
+                <div class="info-item">
+                  <strong>Pengirim:</strong> <span id="sender">-</span>
+                </div>
+                <div class="info-item">
+                  <strong>Penerima:</strong> <span id="receiver">-</span>
+                </div>
+                <div class="info-item">
+                  <strong>Jenis Barang:</strong> <span id="itemType">-</span>
+                </div>
+                <div class="info-item">
+                  <strong>Estimasi Tiba:</strong> <span id="estimatedArrival">-</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
       <section id="contact" class="section card">
         <h2>Hubungi Kami</h2>
         <div class="contact-card">
-          <div style="flex:1">
-            <p style="margin:0"><strong>Alamat</strong><br>Jl. Raya Industri No. 88, Bekasi – Jawa Barat</p>
-            <p style="margin:6px 0 0"><strong>Telepon</strong><br>085100227961 / 087884170411</p>
-            <p style="margin:6px 0 0"><strong>Email</strong><br>CV@berliantunassejahtera.co.id</p>
+          <div class="contact-info">
+            <h3>Informasi Kontak</h3>
+            <p><strong>Alamat</strong><br>Jl. Raya Industri No. 88, Bekasi – Jawa Barat</p>
+            <p><strong>Telepon</strong><br>085100227961 / 087884170411</p>
+            <p><strong>Email</strong><br>CV@berliantunassejahtera.co.id</p>
+            <p><strong>WhatsApp</strong><br><a href="https://wa.me/6285100227961?text=Halo,%20saya%20ingin%20bertanya%20tentang%20layanan%20CV%20Berlian%20Tunas%20Sejahtera" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i> Chat WhatsApp</a></p>
           </div>
-          <div style="width:320px">
+          <div class="contact-form">
             <form onsubmit="event.preventDefault();alert('Pesan terkirim! (contoh)')">
-              <div style="margin-bottom:8px"><label>Nama</label><br><input required style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6edf8"></div>
-              <div style="margin-bottom:8px"><label>Email / Telepon</label><br><input required style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6edf8"></div>
-              <div style="margin-bottom:8px"><label>Pesan</label><br><textarea required style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6edf8;min-height:80px"></textarea></div>
-              <button class="btn primary" style="width:100%">Kirim Pesan</button>
+              <div class="form-group">
+                <label for="name">Nama</label>
+                <input type="text" id="name" name="name" required>
+              </div>
+              <div class="form-group">
+                <label for="contact">Email / Telepon</label>
+                <input type="text" id="contact" name="contact" required>
+              </div>
+              <div class="form-group">
+                <label for="message">Pesan</label>
+                <textarea id="message" name="message" required></textarea>
+              </div>
+              <button type="submit" class="btn primary">Kirim Pesan</button>
             </form>
           </div>
         </div>
@@ -140,13 +292,44 @@
     </main>
 
     <footer>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-        <div>© 2025 CV Berlian Tunas Sejahtera. Semua hak dilindungi.</div>
-        <div style="color:var(--muted)">Jl. Raya Industri No. 88, Bekasi • 085100227961</div>
+      <div class="footer-content">
+        <div class="footer-section">
+          <img src="images/logo-bts.png" alt="Logo BTS" class="footer-logo">
+          <p>CV Berlian Tunas Sejahtera - Solusi transportasi darat profesional untuk kebutuhan bisnis Anda.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Layanan</h4>
+          <ul>
+            <li>Sewa Truk</li>
+            <li>Sewa Kontainer</li>
+            <li>Pengiriman Antar Kota</li>
+            <li>Layanan Logistik</li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Kontak</h4>
+          <p><i class="fas fa-phone"></i> 085100227961 / 087884170411</p>
+          <p><i class="fas fa-envelope"></i> info@berliantunas.co.id</p>
+          <p><i class="fas fa-map-marker-alt"></i> Jl. Raya Industri No. 88, Bekasi</p>
+        </div>
+        <div class="footer-section">
+          <h4>Jam Operasional</h4>
+          <p>Senin - Sabtu: 08:00 - 20:00</p>
+          <p>Minggu: Tutup</p>
+          <p>Darurat: 24 Jam</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 CV Berlian Tunas Sejahtera. Semua hak dilindungi.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/6285100227961?text=Halo,%20saya%20ingin%20bertanya%20tentang%20layanan%20CV%20Berlian%20Tunas%20Sejahtera" class="social-link" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
       </div>
     </footer>
     <div class="footer-contact">
-  <button id="contactBtn" class="contact-btn">Hubungi Kami</button>
+  <a href="https://wa.me/6285100227961?text=Halo,%20saya%20ingin%20bertanya%20tentang%20layanan%20CV%20Berlian%20Tunas%20Sejahtera" class="contact-btn whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i> Hubungi WhatsApp</a>
 </div>
 <div class="overlay" id="contactOverlay">
   <div class="contact-card-popup">
@@ -154,29 +337,15 @@
     <p><strong>Telepon:</strong> 085100227961 / 087884170411</p>
     <p><strong>Email:</strong> info@berliantunas.co.id</p>
     <p><strong>Alamat:</strong> Jl. Raya Industri No. 88, Bekasi – Jawa Barat</p>
+    <p><strong>WhatsApp:</strong> <a href="https://wa.me/6285100227961?text=Halo,%20saya%20ingin%20bertanya%20tentang%20layanan%20CV%20Berlian%20Tunas%20Sejahtera" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i> Chat Sekarang</a></p>
     <button id="closeOverlay" class="close-btn">Tutup</button>
   </div>
 </div>
   </div>
-  <script>
-  const contactBtn = document.getElementById('contactBtn');
-  const contactOverlay = document.getElementById('contactOverlay');
-  const closeOverlay = document.getElementById('closeOverlay');
-
-  contactBtn.addEventListener('click', () => {
-    contactOverlay.style.display = 'flex';
-  });
-
-  closeOverlay.addEventListener('click', () => {
-    contactOverlay.style.display = 'none';
-  });
-
-  // Biar bisa klik luar popup untuk nutup
-  contactOverlay.addEventListener('click', (e) => {
-    if (e.target === contactOverlay) {
-      contactOverlay.style.display = 'none';
-    }
-  });
-</script>
+  <!-- Back to Top Button -->
+  <button id="backToTop" class="back-to-top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+<script src="script.js"></script>
 </body>
 </html>
