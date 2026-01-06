@@ -28,10 +28,40 @@
       </div>
       <div class="footer-bottom">
         <p>© 2025 CV Berlian Tunas Sejahtera. Semua hak dilindungi.</p>
-        <div class="social-links">
-          <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
-          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
-          <a href="https://wa.me/6285100227961?text=Halo,%20saya%20ingin%20bertanya%20tentang%20layanan%20CV%20Berlian%20Tunas%20Sejahtera" class="social-link" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <div class="footer-links">
+          <a href="{{ route('login') }}" class="admin-link">
+            <i class="fas fa-user-shield"></i> Admin Login
+          </a>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/6285100227961?text=Halo,%20saya%20ingin%20bertanya%20tentang%20layanan%20CV%20Berlian%20Tunas%20Sejahtera" class="social-link" target="_blank"><i class="fab fa-whatsapp"></i></a>
+          </div>
         </div>
       </div>
+
+<style>
+.footer-links {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.admin-link {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+.admin-link:hover {
+    background: rgba(0, 123, 255, 0.1);
+    color: #0056b3;
+}
+.social-links {
+    display: flex;
+    gap: 10px;
+}
+</style>
     </footer>
