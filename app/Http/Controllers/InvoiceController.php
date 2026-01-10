@@ -60,4 +60,12 @@ class InvoiceController extends Controller
         $invoice->delete();
         return redirect()->route('admin.invoices.index')->with('success', 'Invoice berhasil dihapus');
     }
+
+    /**
+     * Show the generator UI (migrated from static HTML)
+     */
+    public function generator()
+    {
+        return view('invoices.generator');
+    }
 }

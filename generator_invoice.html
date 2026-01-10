@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Faktur PDF</title>
+    <!-- Memuat Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat jsPDF dan html2canvas --><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- Memuat Font Inter --><link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Times+New+Roman&display=swap" rel="stylesheet">
+
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        /* Sembunyikan elemen saat di-print */
+        @media print {
+            #controls, #form-page {
+                display: none !important;
+            }
+            #preview-page {
+                display: block !important;
+                margin: 0;
+                box-shadow: none;
+                border: none;
+            }
+            body {
+                margin: 0;
+                padding: 0;
+            }
+        }
+        /* Style untuk halaman A4 */
+        #invoice-preview {
+            width: 210mm;
+            min-height: 297mm;
+            box-sizing: border-box;
+            font-family: 'Times New Roman', Times, serif;
+            color: #000;
+        }
+        /* Sembunyikan spinner angka di input type number */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- ===== HALAMAN FORMULIR ===== --><div id="form-page" class="min-h-screen p-4 sm:p-8 transition-all duration-300">
+        <div class="max-w-5xl mx-auto bg-white p-6 sm:p-10 rounded-2xl shadow-xl">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">Generator Faktur PDF</h1>
+            <p class="text-gray-600 mb-8">Isi data di bawah untuk membuat faktur PDF secara otomatis.</p>
+
+            <form id="invoice-form" class="space-y-8">
+                
+                <!-- 1. Kop Surat --><section class="border-b border-gray-200 pb-6">
+                    <h2 class="text-xl font-semibold text-blue-700 mb-4">1. Kop Surat</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="nama_perusahaan" class="block text-sm font-medium text-gray-700 mb-1">Nama Perusahaan</label>
+                            <input type="text" id="nama_perusahaan" value="CV. BERLIAN TUNAS SEJAHTERA" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                        </div>
+                        <div>
+                            <label for="deskripsi_usaha" class="block text-sm font-medium text-gray-700 mb-1">Deskripsi Usaha</label>
+                            <input type="text" id="deskripsi_usaha" value="JASA TRANSPORAN ANGKUATAN DARAT" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label for="alamat_perusahaan" class="block text-sm font-medium text-gray-700 mb-1">Alamat</label>
+                            <input type="text" id="alamat_perusahaan" value="Kavling Taman Wisata Taman Flora F1 No.12 RT.001 RW.047 Babelan, Bekasi, Jawa Barat" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                        </div>
+                         <div>
+                            <label for="telepon_perusahaan" class="block text-sm font-medium text-gray-700 mb-1">Telepon</label>
+                            <input type="text" id="telepon_perusahaan" value="08192150602" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                        </div>
+                         <div>
+                            <label for="email_perusahaan" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input type="text" id="email_perusahaan" value="berliantunassejahtera@gmail.com" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label for="npwp" class="block text-sm font-medium text-gray-700 mb-1">NPWP</label>
+                            <input type="text" id="npwp" value="3216.0206.0272.0005" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. Informasi Faktur --><section class="border-b border-gray-200 pb-6">
+                    <h2 class="text-xl font-semibold text-blue-700 mb-4">2. Informasi Faktur</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div>
+                            <label for="invoice_nomor" class="block text-sm font-medium text-gray-700 mb-1">Nomor Faktur</label>
+                            <input type="text" id="invoice_nomor" value="294" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                        </div>
+                        <div>
+                            <label for="invoice_tanggal" class="block text-sm font-medium text-gray-700 mb-1">Tanggal Faktur</label>
+                            <input type="date" id="invoice_tanggal" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                        </div>
+                        <div>
+                            <label for="invoice_lokasi" class="block text-sm font-medium text-gray-700 mb-1">Lokasi</label>
+                            <input type="text" id="invoice_lokasi" value="Bekasi" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                        </div>
+                        <div>
+                            <label for="invoice_kepada" class="block text-sm font-medium text-gray-700 mb-1">Kepada Yth.</label>
+                            <input type="text" id="invoice_kepada" value="GATEWAY" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. Informasi Pembayaran --><section class="border-b border-gray-200 pb-6">
+                    <h2 class="text-xl font-semibold text-blue-700 mb-4">3. Informasi Pembayaran & Tanda Tangan</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div>
+                            <label for="metode_pembayaran" class="block text-sm font-medium text-gray-700 mb-1">Metode Pembayaran</label>
+                            <input type="text" id="metode_pembayaran" value="KASMONI" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                        </div>
+                        <div>
+                            <label for="bank_mandiri" class="block text-sm font-medium text-gray-700 mb-1">Bank Mandiri</label>
+                            <input type="text" id="bank_mandiri" value="1250013342993" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                        </div>
+                        <div>
+                            <label for="bank_bca" class="block text-sm font-medium text-gray-700 mb-1">Bank BCA</label>
+                            <input type="text" id="bank_bca" value="5210735471" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                        </div>
+                        <div>
+                            <label for="tanda_tangan" class="block text-sm font-medium text-gray-700 mb-1">Nama Tanda Tangan</label>
+                            <input type="text" id="tanda_tangan" value="Mega" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. Detail Pengiriman (Tabel Dinamis) --><section>
+                    <h2 class="text-xl font-semibold text-blue-700 mb-4">4. Detail Pengiriman</h2>
+                    <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-sm">
+                        <table class="w-full min-w-[1160px] text-sm text-left text-gray-700">
+                            <thead class="bg-gray-100 text-xs text-gray-700 uppercase">
+                                <tr>
+                                    <th scope="col" class="px-4 py-3 w-[150px]">Tanggal</th>
+                                    <th scope="col" class="px-4 py-3 w-[150px]">No. Mobil</th>
+                                    <th scope="col" class="px-4 py-3 w-[150px]">No. Container</th>
+                                    <th scope="col" class="px-4 py-3 w-[80px]">Size</th>
+                                    <th scope="col" class="px-4 py-3 w-[250px]">Tujuan</th>
+                                    <th scope="col" class="px-4 py-3 w-[150px]">Harga (Rp)</th>
+                                    <th scope="col" class="px-4 py-3 w-[150px]">Ket</th>
+                                    <th scope="col" class="px-4 py-3 w-[80px]">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="delivery-tbody" class="bg-white divide-y divide-gray-200">
+                                <!-- Baris dinamis akan ditambahkan di sini oleh JS --></tbody>
+                            <tfoot class="bg-gray-50 font-semibold">
+                                <tr>
+                                    <td colspan="5" class="px-4 py-3 text-right text-gray-800 text-base">TOTAL</td>
+                                    <td class="px-4 py-3 text-base text-gray-900">
+                                        <span id="total-amount">Rp 0</span>
+                                    </td>
+                                    <td colspan="2"></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    <button type="button" id="add-row-btn" class="mt-4 px-5 py-2.5 bg-green-600 text-white rounded-lg shadow-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition font-medium">
+                        [+] Tambah Baris
+                    </button>
+                </section>
+
+                <!-- Tombol Generate --><div class="pt-6 text-right">
+                    <button type="submit" id="generate-btn" class="w-full md:w-auto px-8 py-4 bg-blue-600 text-white text-lg font-semibold rounded-lg shadow-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition transform hover:scale-105">
+                        Generate Preview & PDF
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== HALAMAN PREVIEW & DOWNLOAD ===== --><div id="preview-page" class="hidden min-h-screen p-4 sm:p-8 transition-all duration-300">
+        
+        <!-- Kontrol Tombol --><div id="controls" class="max-w-[210mm] mx-auto mb-6 flex flex-col sm:flex-row justify-between gap-4">
+            <button id="back-btn" class="w-full sm:w-auto px-6 py-3 bg-gray-600 text-white rounded-lg shadow-md hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition font-medium">
+                &larr; Kembali ke Form
+            </button>
+            <button id="download-btn" class="w-full sm:w-auto px-6 py-3 bg-red-600 text-white rounded-lg shadow-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition font-medium">
+                &#x2B07; Download PDF
+            </button>
+        </div>
+
+        <!-- Area Preview Faktur (Ukuran A4) --><div id="invoice-preview" class="bg-white p-16 shadow-2xl mx-auto border border-gray-200 text-black">
+            <!-- Header / Kop Surat --><header class="flex justify-center items-center pb-4 border-b-4 border-black">
+                <!-- Logo sudah dihilangkan --><div class="text-center">
+                    <h1 id="preview-nama-perusahaan" class="text-xl font-bold uppercase"></h1>
+                    <p id="preview-deskripsi-usaha" class="text-lg"></p>
+                    <p id="preview-alamat" class="text-xs"></p>
+                    <p class="text-xs">
+                        Telp: <span id="preview-telepon"></span> | Email: <span id="preview-email"></span>
+                    </p>
+                </div>
+            </header>
+
+            <!-- Judul Faktur --><h2 class="text-center text-xl font-bold underline my-6" style="text-decoration-thickness: 2px;">FRAKTUR PENJUALAN (INVOICE)</h2>
+
+            <!-- Info Faktur --><section class="mt-8 flex justify-between items-start text-sm">
+                <div class="w-1/2">
+                    <table class="w-full">
+                        <tbody>
+                            <tr>
+                                <td class="font-medium pr-2 py-1 align-top">Kepada Yth.</td>
+                                <td class="align-top">:</td>
+                                <td class="pl-2 py-1 font-medium" id="preview-kepada"></td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium pr-2 py-1 align-top">No. Invoice</td>
+                                <td class="align-top">:</td>
+                                <td class="pl-2 py-1" id="preview-invoice-nomor"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Tanggal & Lokasi - sekarang di rata kanan --><div class="text-right text-sm w-1/2"> 
+                    <span id="preview-lokasi-tanggal"></span>
+                </div>
+            </section>
+
+            <!-- Tabel Detail Pengiriman --><section class="mt-6">
+                <table class="w-full text-xs border-collapse border border-black">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="border border-black px-2 py-2 text-center w-[30px]">No.</th>
+                            <th class="border border-black px-2 py-2 text-center">Tanggal</th>
+                            <th class="border border-black px-2 py-2 text-center">No. Mobil</th>
+                            <th class="border border-black px-2 py-2 text-center">No. Container</th>
+                            <th class="border border-black px-2 py-2 text-center">Size</th>
+                            <th class="border border-black px-2 py-2 text-center">Tujuan</th>
+                            <th class="border border-black px-2 py-2 text-center">Harga</th>
+                            <th class="border border-black px-2 py-2 text-center w-[80px]">Ket</th>
+                        </tr>
+                    </thead>
+                    <tbody id="preview-tbody">
+                        <!-- Baris preview akan ditambahkan di sini oleh JS --></tbody>
+                </table>
+            </section>
+
+            <!-- Informasi Pembayaran dan Tanda Tangan --><!-- Info Pembayaran --><div class="mt-8 text-sm"> 
+                <div class="w-full"> <!-- Mengambil seluruh lebar agar TTD bisa di bawahnya --><p>
+                        <span class="font-medium">No.NPWP:</span>
+                        <span id="preview-npwp"></span>
+                    </p>
+                    <p>
+                        <span class="font-medium">Pembayaran:</span>
+                        <span id="preview-metode-pembayaran"></span>
+                    </p>
+                    <p>
+                        <span class="font-medium">No. Rekening:</span>
+                        <span id="preview-bank-mandiri"></span> (MANDIRI) / 
+                        <span id="preview-bank-bca"></span> (BCA)
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Tanda Tangan (Dipindah ke baris baru, didorong ke kanan, dan lebih bawah) --><div class="mt-8 flex justify-end text-sm"> <!-- Wrapper untuk align-right --><div class="text-center"> <!-- Hapus w-1/3 agar blok menempel ke kanan --><p class="mb-2">Tertanda</p>
+                    <div class="h-32">
+                        <!-- Ruang untuk tanda tangan --></div>
+                    <p class="font-medium">(<span id="preview-tanda-tangan"></span>)</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // ===== SELEKTOR ELEMEN =====
+            const formPage = document.getElementById('form-page');
+            const previewPage = document.getElementById('preview-page');
+            const invoiceForm = document.getElementById('invoice-form');
+            const generateBtn = document.getElementById('generate-btn');
+            
+            const addRowBtn = document.getElementById('add-row-btn');
+            const deliveryTbody = document.getElementById('delivery-tbody');
+            const totalAmountEl = document.getElementById('total-amount');
+
+            const downloadBtn = document.getElementById('download-btn');
+            const backBtn = document.getElementById('back-btn');
+            
+            const previewTbody = document.getElementById('preview-tbody');
+
+            // ===== HELPER FUNCTIONS =====
+            
+            /**
+             * Memformat angka menjadi format mata uang Rupiah (tanpa "Rp" dan desimal)
+             * @param {number} number - Angka yang akan diformat
+             * @returns {string} - String angka yang diformat (e.g., "1.000.000")
+             */
+            const formatCurrency = (number) => {
+                if (isNaN(number)) number = 0;
+                return new Intl.NumberFormat('id-ID').format(number);
+            };
+
+            /**
+             * Memformat angka dari string format (e.g., "1.000.000") kembali ke number
+             * @param {string} string - String yang akan di-parse
+             * @returns {number} - Angka
+             */
+            const parseCurrency = (string) => {
+                return parseFloat(string.replace(/[^0-9,-]+/g,"").replace
+                (",", ".")) || 0;
+            };
+
+            /**
+             * Memperbarui total dan subtotal di tabel formulir
+             */
+            const updateFormTotals = () => {
+                let grandTotal = 0;
+                const rows = deliveryTbody.querySelectorAll('tr');
+                
+                rows.forEach(row => {
+                    const hargaInput = row.querySelector('.row-harga');
+                    const harga = parseCurrency(hargaInput.value) || 0;
+                    grandTotal += harga;
+                });
+
+                totalAmountEl.textContent = `Rp ${formatCurrency(grandTotal)}`;
+            };
+            
+            /**
+             * Menambahkan baris baru ke tabel detail pengiriman
+             * @param {object} data - Data opsional untuk mengisi baris (dari data default)
+             */
+            const addRow = (data = {}) => {
+                const newRow = document.createElement('tr');
+                newRow.className = 'hover:bg-gray-50';
+                newRow.innerHTML = `
+                    <td class="px-4 py-2">
+                        <input type="date" class="row-tanggal w-full p-2 border border-gray-300 rounded-md shadow-sm text-sm" value="${data.tanggal || ''}">
+                    </td>
+                    <td class="px-4 py-2">
+                        <input type="text" class="row-no-mobil w-full p-2 border border-gray-300 rounded-md shadow-sm text-sm" value="${data.no_mobil || ''}">
+                    </td>
+                    <td class="px-4 py-2">
+                        <input type="text" class="row-no-container w-full p-2 border border-gray-300 rounded-md shadow-sm text-sm" value="${data.no_container || ''}">
+                    </td>
+                    <td class="px-4 py-2">
+                        <input type="text" class="row-size w-full p-2 border border-gray-300 rounded-md shadow-sm text-sm" value="${data.size || '20'}">
+                    </td>
+                    <td class="px-4 py-2">
+                        <input type="text" class="row-tujuan w-full p-2 border border-gray-300 rounded-md shadow-sm text-sm" value="${data.tujuan || ''}">
+                    </td>
+                    <td class="px-4 py-2">
+                        <input type="text" class="row-harga w-full p-2 border border-gray-300 rounded-md shadow-sm text-sm text-right" value="${data.harga ? formatCurrency(data.harga) : '0'}">
+                    </td>
+                    <td class="px-4 py-2">
+                        <input type="text" class="row-ket w-full p-2 border border-gray-300 rounded-md shadow-sm text-sm" value="${data.ket || ''}">
+                    </td>
+                    <td class="px-4 py-2 text-center">
+                        <button type="button" class="remove-row-btn text-red-600 hover:text-red-800 font-bold text-xl" title="Hapus baris">&times;</button>
+                    </td>
+                `;
+                deliveryTbody.appendChild(newRow);
+
+                // Tambahkan listener untuk format mata uang saat diketik
+                const hargaInput = newRow.querySelector('.row-harga');
+                hargaInput.addEventListener('input', (e) => {
+                    const value = e.target.value;
+                    const numValue = parseCurrency(value);
+                    if (numValue > 0) {
+                        e.target.value = formatCurrency(numValue);
+                    } else {
+                        e.target.value = '';
+                    }
+                    updateFormTotals();
+                });
+            };
+
+            /**
+             * Menghapus baris dari tabel
+             * @param {Event} e - Event object
+             */
+            const removeRow = (e) => {
+                if (e.target.classList.contains('remove-row-btn')) {
+                    e.target.closest('tr').remove();
+                    updateFormTotals();
+                }
+            };
+            
+            /**
+             * Mengisi data dari formulir ke halaman preview
+             */
+            const generatePreview = (e) => {
+                e.preventDefault();
+                
+                try {
+                    // 1. Transfer data simpel (Kop Surat, Info, Pembayaran)
+                    document.getElementById('preview-nama-perusahaan').textContent = document.getElementById('nama_perusahaan').value;
+                    document.getElementById('preview-deskripsi-usaha').textContent = document.getElementById('deskripsi_usaha').value;
+                    document.getElementById('preview-alamat').textContent = document.getElementById('alamat_perusahaan').value;
+                    document.getElementById('preview-telepon').textContent = document.getElementById('telepon_perusahaan').value;
+                    document.getElementById('preview-email').textContent = document.getElementById('email_perusahaan').value;
+                    document.getElementById('preview-npwp').textContent = document.getElementById('npwp').value;
+                    
+                    document.getElementById('preview-invoice-nomor').textContent = document.getElementById('invoice_nomor').value;
+                    
+                    // Format tanggal dan lokasi
+                    const tgl = new Date(document.getElementById('invoice_tanggal').value);
+                    const tglOptions = { day: 'numeric', month: 'numeric', year: 'numeric' };
+                    const tglFormatted = new Intl.DateTimeFormat('id-ID', tglOptions).format(tgl).replace(/\//g, '-');
+                    const lokasi = document.getElementById('invoice_lokasi').value;
+                    document.getElementById('preview-lokasi-tanggal').textContent = `${lokasi}, ${tglFormatted}`;
+
+
+                    document.getElementById('preview-kepada').textContent = document.getElementById('invoice_kepada').value;
+                    document.getElementById('preview-metode-pembayaran').textContent = document.getElementById('metode_pembayaran').value;
+                    document.getElementById('preview-bank-mandiri').textContent = document.getElementById('bank_mandiri').value;
+                    document.getElementById('preview-bank-bca').textContent = document.getElementById('bank_bca').value;
+                    document.getElementById('preview-tanda-tangan').textContent = document.getElementById('tanda_tangan').value;
+
+                    // 2. Transfer data tabel
+                    previewTbody.innerHTML = ''; // Kosongkan tabel preview
+                    const rows = deliveryTbody.querySelectorAll('tr');
+
+                    rows.forEach((row, index) => {
+                        const tanggal = row.querySelector('.row-tanggal').value;
+                        const noMobil = row.querySelector('.row-no-mobil').value;
+                        const noContainer = row.querySelector('.row-no-container').value;
+                        const size = row.querySelector('.row-size').value;
+                        const tujuan = row.querySelector('.row-tujuan').value;
+                        const harga = parseCurrency(row.querySelector('.row-harga').value) || 0;
+                        const ket = row.querySelector('.row-ket').value;
+                        
+                        // Format tanggal tabel
+                        let tglTabel = '';
+                        if(tanggal) {
+                            const tglItem = new Date(tanggal);
+                            tglTabel = new Intl.DateTimeFormat('id-ID', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(tglItem);
+                        }
+
+                        const previewRow = document.createElement('tr');
+                        previewRow.innerHTML = `
+                            <td class="border border-black px-2 py-1 text-center">${index + 1}</td>
+                            <td class="border border-black px-2 py-1 text-center">${tglTabel}</td>
+                            <td class="border border-black px-2 py-1 text-center">${noMobil}</td>
+                            <td class="border border-black px-2 py-1 text-center">${noContainer}</td>
+                            <td class="border border-black px-2 py-1 text-center">${size}</td>
+                            <td class="border border-black px-2 py-1 text-left">${tujuan}</td>
+                            <td class="border border-black px-2 py-1 text-right">Rp ${formatCurrency(harga)}</td>
+                            <td class="border border-black px-2 py-1 text-center">${ket}</td>
+                        `;
+                        previewTbody.appendChild(previewRow);
+                    });
+
+                    // 4. Ganti halaman
+                    formPage.classList.add('opacity-0', '-translate-y-4');
+                    setTimeout(() => {
+                        formPage.classList.add('hidden');
+                        previewPage.classList.remove('hidden');
+                        previewPage.classList.remove('opacity-0', 'translate-y-4');
+                        window.scrollTo(0, 0);
+                    }, 300);
+
+                } catch (error) {
+                    console.error('Gagal membuat preview:', error);
+                    // Di aplikasi nyata, kita akan menampilkan pesan error ke user
+                    // tapi untuk di sini, kita log ke console.
+                }
+            };
+            
+            /**
+             * Mengunduh preview sebagai file PDF
+             */
+            const downloadPDF = () => {
+                const { jsPDF } = window.jspdf;
+                const captureElement = document.getElementById('invoice-preview');
+                const invoiceNum = document.getElementById('invoice_nomor').value || 'faktur';
+                const filename = `invoice_${invoiceNum.replace(/[\/\\?%*:|"<>]/g, '-')}.pdf`;
+
+                // Tampilkan loader sederhana
+                const originalBtnText = downloadBtn.innerHTML;
+                downloadBtn.innerHTML = 'Memproses PDF...';
+                downloadBtn.disabled = true;
+
+                html2canvas(captureElement, {
+                    scale: 3, // Skala 3x untuk kualitas lebih baik
+                    useCORS: true,
+                    logging: false,
+                    onclone: (doc) => {
+                        // Pastikan font hitam diterapkan saat render
+                        doc.getElementById('invoice-preview').style.color = '#000';
+                    }
+                }).then(canvas => {
+                    const imgData = canvas.toDataURL('image/png');
+                    
+                    // Ukuran A4: 210mm x 297mm
+                    const pdf = new jsPDF('p', 'mm', 'a4');
+                    const pdfWidth = pdf.internal.pageSize.getWidth(); // 210
+                    const pdfHeight = pdf.internal.pageSize.getHeight(); // 297
+                    
+                    // Rasio gambar dari canvas
+                    const canvasWidth = canvas.width;
+                    const canvasHeight = canvas.height;
+                    const ratio = canvasHeight / canvasWidth;
+                    
+                    // Sesuaikan tinggi gambar agar lebarnya pas 210mm
+                    const imgHeight = pdfWidth * ratio;
+                    let heightLeft = imgHeight;
+                    
+                    let position = 0;
+
+                    // Tambahkan gambar ke halaman pertama
+                    pdf.addImage(imgData, 'PNG', 0, position, pdfWidth, imgHeight);
+                    heightLeft -= pdfHeight;
+
+                    // Logika untuk multi-halaman jika faktur sangat panjang
+                    while (heightLeft > 0) {
+                        position = heightLeft - imgHeight; // Posisi y negatif
+                        pdf.addPage();
+                        pdf.addImage(imgData, 'PNG', 0, position, pdfWidth, imgHeight);
+                        heightLeft -= pdfHeight;
+                    }
+                    
+                    // Simpan PDF
+                    pdf.save(filename);
+
+                    // Kembalikan tombol
+                    downloadBtn.innerHTML = originalBtnText;
+                    downloadBtn.disabled = false;
+
+                }).catch(err => {
+                    console.error("Gagal membuat PDF:", err);
+                    downloadBtn.innerHTML = "Gagal (lihat console)";
+                    setTimeout(() => {
+                        downloadBtn.innerHTML = originalBtnText;
+                        downloadBtn.disabled = false;
+                    }, 3000);
+                });
+            };
+
+            /**
+             * Kembali ke halaman formulir
+             */
+            const goBack = () => {
+                previewPage.classList.add('opacity-0', 'translate-y-4');
+                setTimeout(() => {
+                    previewPage.classList.add('hidden');
+                    formPage.classList.remove('hidden');
+                    formPage.classList.remove('opacity-0', '-translate-y-4');
+                    window.scrollTo(0, 0);
+                }, 300);
+            };
+
+            // ===== EVENT LISTENERS =====
+            invoiceForm.addEventListener('submit', generatePreview);
+            addRowBtn.addEventListener('click', () => addRow());
+            downloadBtn.addEventListener('click', downloadPDF);
+            backBtn.addEventListener('click', goBack);
+            
+            // Event delegation untuk tombol hapus dan input di tabel
+            deliveryTbody.addEventListener('click', removeRow);
+            deliveryTbody.addEventListener('input', (e) => {
+                if (e.target.classList.contains('row-harga')) {
+                    updateFormTotals();
+                }
+            });
+
+            // ===== INISIALISASI =====
+            
+            // Set tanggal faktur ke hari ini
+            document.getElementById('invoice_tanggal').valueAsDate = new Date();
+
+            // Tambahkan baris data default sesuai JSON/Gambar
+            addRow({
+                tanggal: "2025-10-13",
+                no_mobil: "B 9834 TEH",
+                no_container: "SPNU 3047780",
+                size: "20",
+                tujuan: "Gunung sindur",
+                harga: 2000000,
+                ket: ""
+            });
+            addRow({
+                tanggal: "2025-10-13",
+                no_mobil: "B 9784 QZ",
+                no_container: "SPNU 3171408",
+                size: "20",
+                tujuan: "Gunung sindur",
+                harga: 2000000,
+                ket: ""
+            });
+             addRow({
+                tanggal: "2025-10-13",
+                no_mobil: "B 9574 TEH",
+                no_container: "SPNU 3131513",
+                size: "20",
+                tujuan: "Gunung sindur",
+                harga: 2000000,
+                ket: ""
+            });
+            
+            // Hitung total awal
+            updateFormTotals();
+        });
+    </script>
+</body>
+</html>
+

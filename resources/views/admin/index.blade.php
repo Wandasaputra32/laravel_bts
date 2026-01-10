@@ -15,8 +15,8 @@
                             <a href="{{ route('admin.create') }}" class="btn btn-success btn-lg">
                                 <i class="fas fa-plus"></i> Tambah Pelacakan
                             </a>
-                            <a href="{{ route('admin.invoices.index') }}" class="btn btn-info btn-lg">
-                                <i class="fas fa-file-invoice"></i> Kelola Invoices
+                            <a href="{{ route('admin.invoices.generator') }}" class="btn btn-info btn-lg">
+                                <i class="fas fa-file-invoice"></i> Generator Faktur
                             </a>
                             <a href="/" class="btn btn-secondary btn-lg">
                                 <i class="fas fa-search"></i> Menu Tracking

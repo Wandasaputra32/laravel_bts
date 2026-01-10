@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HalamanController;
 use App\Http\Controllers\PelacakanController;
 use App\Http\Controllers\MessageController;
+use App\Http\Controllers\InvoiceController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
@@ -36,6 +37,9 @@ Route::get('/layanan', function () {
 Route::get('/tracking', function () {
     return view('tracking');
 })->name('tracking');
+
+// Generator Faktur (migrated static HTML -> Blade)
+Route::get('/invoices/generator', [InvoiceController::class, 'generator'])->name('invoices.generator');
 
 Route::get('/hubungi', function () {
     return view('hubungi');
@@ -75,4 +79,6 @@ Route::middleware('admin')->group(function () {
     Route::get('/admin/invoices/{invoice}/edit', [App\Http\Controllers\InvoiceController::class, 'edit'])->name('admin.invoices.edit');
     Route::put('/admin/invoices/{invoice}', [App\Http\Controllers\InvoiceController::class, 'update'])->name('admin.invoices.update');
     Route::delete('/admin/invoices/{invoice}', [App\Http\Controllers\InvoiceController::class, 'destroy'])->name('admin.invoices.destroy');
+    // Admin-accessible generator (replaces Kelola Invoices link)
+    Route::get('/admin/invoices/generator', [App\Http\Controllers\InvoiceController::class, 'generator'])->name('admin.invoices.generator');
 });
